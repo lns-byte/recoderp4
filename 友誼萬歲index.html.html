@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<title>友誼萬歲（P.4 蘇格蘭民歌）- B笛互動模擬器</title>
+<style>
+*{box-sizing:border-box;font-family:"Microsoft JhengHei",sans-serif;user-select:none}
+body{margin:0;padding:8px;background:#1e1b4b;color:#1e293b;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;max-width:1280px;background:#312e81;border:3px solid #fbbf24;border-radius:14px;padding:6px 16px;margin-bottom:8px;color:#fde047;display:flex;justify-content:space-between;align-items:center}
+.top h1{margin:0;font-size:1.45rem}
+.grid{display:flex;gap:12px;width:100%;max-width:1280px}
+.left{width:250px;flex-shrink:0;background:#fff;border-radius:16px;padding:10px;border:4px solid #fbbf24;display:flex;flex-direction:column;align-items:center}
+.nbox{width:100%;background:#fef9c3;border:3px solid #eab308;border-radius:12px;padding:6px;text-align:center;margin-bottom:8px}
+.nname{font-size:2.4rem;font-weight:900;color:#b45309;line-height:1.1}
+.br{margin-top:4px;font-size:.98rem;font-weight:bold;background:#0284c7;color:#fff;padding:3px 10px;border-radius:8px;display:inline-block}
+.wn{margin-top:4px;font-size:.88rem;font-weight:900;background:#dc2626;color:#fef08a;padding:3px 8px;border-radius:6px;display:none}
+.th{display:flex;align-items:center;gap:8px;background:#e0f2fe;border:2px solid #0284c7;padding:4px 12px;border-radius:12px;margin-bottom:6px;font-weight:900;color:#0369a1}
+.tube{width:124px;background:#fcd34d;border:4px solid #78350f;border-radius:20px 20px 10px 10px;padding:6px 0 8px;display:flex;flex-direction:column;align-items:center}
+.tag{font-size:.8rem;font-weight:900;color:#fff;padding:2px 10px;border-radius:6px;margin:2px 0}
+.tl{background:#0284c7}.tr{background:#ea580c}
+.row{display:flex;align-items:center;justify-content:center;width:100%;margin:4px 0;position:relative}
+.idx{position:absolute;left:10px;font-weight:900;color:#451a03}
+.h{width:23px;height:23px;border-radius:50%;border:3px solid #451a03;background:#fff}
+.cl{background:#0284c7}.cr{background:#ea580c}.half{background:linear-gradient(90deg,#0284c7 50%,#fff 50%)}
+.dp{display:flex;gap:4px}
+.sh{width:14px;height:14px;border-radius:50%;border:3px solid #451a03;background:#fff}
+.cd{background:#dc2626;border-color:#7f1d1d}
+.right{flex:1;background:#fff;border-radius:16px;padding:10px;border:4px solid #38bdf8;display:flex;flex-direction:column;justify-content:space-between}
+.mg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.box{border-radius:10px;padding:6px 7px;border:2.5px solid #cbd5e1}
+.g{background:#fffbeb;border-color:#f59e0b}.m{background:#f0f9ff;border-color:#0ea5e9}
+.mhd{display:flex;justify-content:space-between;font-size:.85rem;font-weight:900;margin-bottom:4px;color:#475569}
+.cards{display:flex;gap:3px}
+.c{flex:1;background:#fff;border:2px solid #94a3b8;border-radius:7px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-height:60px}
+.e{flex:.85;background:#f8fafc}.hf{flex:1.25}.dh{flex:1.6}.w{flex:1.3}
+.c:hover{background:#fef08a;border-color:#d97706}
+.c b{font-size:1.5rem;color:#0f172a;line-height:1}
+.c i{font-style:normal;font-size:.66rem;font-weight:900;color:#475569;margin-top:3px;text-align:center;line-height:1.1}.dg{color:#dc2626!important}
+.pad{margin-top:8px;padding-top:8px;border-top:2px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;font-weight:900;font-size:.98rem}
+.pad button{background:#fef3c7;border:2px solid #f59e0b;color:#92400e;border-radius:8px;padding:6px 10px;font-size:.92rem;font-weight:900;cursor:pointer}
+.ft{width:100%;max-width:1280px;margin-top:6px;text-align:right;color:#cbd5e1;font-size:.82rem;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="top"><h1>🎵 友誼萬歲（P.4 蘇格蘭民歌 · B笛互動版）</h1><div><b>點擊音符：顯示 B笛指法 ＋ 牧童笛聲音！</b></div></div>
+<div class="grid">
+  <div class="left">
+    <div class="nbox"><div class="nname" id="dn">G 音</div><div class="br" id="db">吹氣：穩定吹「吐」</div><div class="wn" id="dw">⚠️ 注意雙孔 / 半孔！</div></div>
+    <div class="th"><span>背孔 0 (左手拇指)</span><div class="h cl" id="h0"></div></div>
+    <div class="tube">
+      <div class="tag tl">左手 (1-3孔)</div>
+      <div class="row"><span class="idx">1</span><div class="h cl" id="h1"></div></div>
+      <div class="row"><span class="idx">2</span><div class="h cl" id="h2"></div></div>
+      <div class="row"><span class="idx">3</span><div class="h cl" id="h3"></div></div>
+      <div class="tag tr">右手 (4-7孔)</div>
+      <div class="row"><span class="idx">4</span><div class="h" id="h4"></div></div>
+      <div class="row"><span class="idx">5</span><div class="h" id="h5"></div></div>
+      <div class="row"><span class="idx">6雙</span><div class="dp"><div class="sh" id="h6a"></div><div class="sh" id="h6b"></div></div></div>
+      <div class="row"><span class="idx">7雙</span><div class="dp"><div class="sh" id="h7a"></div><div class="sh" id="h7b"></div></div></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="mg" id="mg"></div>
+    <div class="pad" id="pd"><span>單音練習：</span></div>
+  </div>
+</div>
+<div class="ft">© 2026 黃嘉麗老師 · 教學編排與介面設計版權所有</div>
+<script>
+var S="g|第1行·前半|弱起拍開始|D4:w,G4:hf,G4:e,G4:,B4:,A4:hf,G4:e,A4:e;m|第1行·後半|高音 D' E'|B4:,G4:,G4:,B4:,D5:,E5:dh;g|第2行·前半|下行接力|E5:w,D5:hf,B4:e,B4:,G4:,A4:hf,G4:e,A4:e;m|第2行·後半|溫暖結尾|B4:hf,G4:e,E4:w hf,E4:w e,D4:w,G4:dh";
+var M={D4:"D|左手+45(6雙)|1",E4:"E|左手+45|0",G4:"G|0+123|0",A4:"A|0+12|0",B4:"B|0+1|0",D5:"D'|只按2|0",E5:"E'|半0+12345|1"};
+var rows=S.split(";");
+for(var i=0;i<rows.length;i++){
+  var p=rows.slice(i,i+1).join("").split("|"),bx=document.createElement("div");
+  bx.className="box "+p.slice(0,1).join("");
+  bx.innerHTML='<div class="mhd"><span>'+p.slice(1,2).join("")+'</span><span>'+p.slice(2,3).join("")+'</span></div><div class="cards"></div>';
+  var ns=p.slice(3,4).join("").split(","),cr=bx.lastChild;
+  for(var j=0;j<ns.length;j++){
+    var kv=ns.slice(j,j+1).join("").split(":"),k=kv.slice(0,1).join(""),cl=kv.slice(1,2).join(""),inf=M[k].split("|"),el=document.createElement("div");
+    el.className="c "+cl;el.setAttribute("data-k",k);
+    var lb=inf.slice(0,1).join("");if(cl.indexOf("dh")>=0)lb+=".";
+    el.innerHTML="<b>"+lb+"</b><i"+(inf.slice(2,3).join("")=="1"?' class="dg"':'')+">"+(cl.indexOf("dh")>=0?"3拍":inf.slice(1,2).join(""))+"</i>";
+    cr.appendChild(el);
+  }
+  mg.appendChild(bx);
+}
+var ks="D4:低音D(6雙),E4:低音E,G4:G,A4:A,B4:B,D5:高音D',E5:高音E'(半孔)".split(",");
+for(var x=0;x<ks.length;x++){var kv=ks.slice(x,x+1).join("").split(":"),b=document.createElement("button");b.setAttribute("data-k",kv.slice(0,1).join(""));b.textContent=kv.slice(1,2).join("");pd.appendChild(b);}
+document.body.onclick=function(ev){
+  var t=ev.target.closest("[data-k]");if(!t)return;
+  var k=t.getAttribute("data-k"),s=t.classList.contains("e")?.3:t.classList.contains("hf")?.8:t.classList.contains("dh")?1.1:.45;
+  var n="G 音",f=392,b="吹氣：穩定吹「吐」",w="none",c0="h cl",c1="h cl",c2="h cl",c3="h cl",c4="h",c5="h",c6="sh";
+  if(k=="D4"){n="低音 D";f=293.66;b="輕輕哈氣：左手+45+6雙";w="block";c4=c5="h cr";c6="sh cd"}
+  if(k=="E4"){n="低音 E";f=329.63;b="氣變慢：左手+45";c4=c5="h cr"}
+  if(k=="A4"){n="A 音";f=440;b="吹氣：穩定吹「吐」";c3="h"}
+  if(k=="B4"){n="B 音";f=493.88;b="吹氣：穩定吹「吐」";c2=c3="h"}
+  if(k=="D5"){n="高音 D'";f=587.33;b="放開背孔0，只按2孔";c0=c1=c3="h"}
+  if(k=="E5"){n="高音 E'";f=659.25;b="背孔0半開，輕吹「吐」";w="block";c0="h half";c4=c5="h cr"}
+  dn.innerText=n;db.innerText=b;dw.style.display=w;h0.className=c0;h1.className=c1;h2.className=c2;h3.className=c3;h4.className=c4;h5.className=c5;h6a.className=h6b.className=c6;
+  var a=window.a||new AudioContext;window.a=a;var now=a.currentTime,g=a.createGain();
+  g.gain.setValueAtTime(.001,now);g.gain.linearRampToValueAtTime(.45,now+.04);g.gain.setValueAtTime(.38,now+s-.06);g.gain.exponentialRampToValueAtTime(.001,now+s);g.connect(a.destination);
+  var o1=a.createOscillator();o1.type="sine";o1.frequency.value=f;o1.connect(g);o1.start(now);o1.stop(now+s);
+  var o2=a.createOscillator();o2.type="sine";o2.frequency.value=f*2;var g2=a.createGain();g2.gain.value=.22;o2.connect(g2);g2.connect(g);o2.start(now);o2.stop(now+s);
+};
+</script>
+</body>
+</html>
